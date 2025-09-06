@@ -1,0 +1,211 @@
+.main-footer {
+	max-width: 1440px;
+	padding: 0 40px 40px;
+	margin: 0 auto;
+
+	@include table-mobile {
+		padding: 0 16px 40px;
+	}
+
+	&__container {
+		background-color: $border-dark;
+		padding: 100px 90px 100px 100px;
+		border-radius: 40px;
+		display: flex;
+		color: $text-light;
+
+		@include tablet-big {
+			padding: 60px 30px 60px 50px;
+		}
+
+		@include tablet {
+			flex-direction: column;
+			padding: 100px 60px 95px;
+			gap: 101px
+		}
+
+		@include table-mobile {
+			padding: 60px 50px;
+			gap: 40px;
+		}
+
+		@include mobile {
+			padding: 61px 16px 52px;
+		}
+	}
+
+	&__socials {
+		flex: 0 3 630px;
+
+		@include tablet {
+			flex-basis: 0;
+		}
+	}
+
+	&__slogan {
+		font-size: 6rem;
+		line-height: 125%;
+		margin-bottom: 40px;
+		max-width: 530px;
+
+		@include tablet {
+			font-size: 6.666rem;
+		}
+
+		@include table-mobile {
+			font-size: 5.3rem;
+		}
+
+		@include mobile {
+			font-size: 4rem;
+			margin-bottom: 39px;
+		}
+
+		& span {
+			font-style: italic;
+			color: $text-accent;
+		}
+	}
+
+	&__socials-list {
+		display: grid;
+		grid-template-columns: repeat(3, 60px);
+		gap: 12px;
+		list-style: none;
+
+		& a {
+			display: flex;
+			height: 60px;
+			border: 1px solid $border-light;
+			border-radius: 50%;
+			justify-content: center;
+			align-items: center;
+			transition: all .4s;
+
+			&:hover {
+				background-color: $text-light;
+
+				@media (hover: none) {
+					background-color: transparent;
+				}
+			}
+
+			& svg path {
+				transition: all .3s;
+			}
+
+			&:hover svg path {
+				stroke: $text-dark;
+
+				@media (hover: none) {
+					stroke: $text-light;
+				}
+			}
+		}
+	}
+
+	&__info {
+		flex: 0 4 530px;
+
+		@include tablet-big {
+			margin-top: 30px;
+		}
+
+		@include tablet {
+			margin-top: 0;
+			flex-basis: 0;
+		}
+	}
+
+	&__title {
+		font-size: 2.4rem;
+		line-height: 125%;
+		margin-top: 33px;
+		margin-bottom: 33px;
+
+		@include tablet {
+			margin-top: 0;
+			font-size: 2.666rem;
+		}
+
+		@include mobile {
+			font-size: 3rem;
+			margin-top: 1px;
+		}
+	}
+
+	&__info-list {
+		list-style: none;
+
+		& a {
+			line-height: 150%;
+			display: inline-block;
+			border-bottom: 2px solid transparent;
+			transition: all .4s;
+			font-size: 1.6rem;
+
+			@include tablet {
+				font-size: 1.777rem;
+			}
+
+			@include mobile {
+				font-size: 2rem;
+			}
+
+			& pre {
+				display: inline;
+				font-family: Inter;
+				font-size: 1.6rem;
+				font-style: normal;
+				font-weight: 600;
+				line-height: 150%;
+
+				@include tablet {
+					font-size: 1.777rem;
+				}
+
+				@include mobile {
+					font-size: 2rem;
+				}
+			}
+
+			& svg {
+				margin-top: 5px;
+				margin-right: 4px;
+			}
+
+			&:hover {
+				border-color: $text-light;
+
+				@media (hover: none) {
+					border-color: transparent;
+				}
+			}
+		}
+	}
+
+	&__info-item {
+		margin-bottom: 11px;
+
+		@include tablet {
+			margin-bottom: 9px;
+		}
+
+		@include mobile {
+			margin-bottom: 11px;
+		}
+	}
+
+	&__address {
+		// width: 182px;
+	}
+
+	&__phone {
+		// width: 175px;
+	}
+
+	&__info-item &__open-time {
+		cursor: default;
+		border: none;
+	}
+}

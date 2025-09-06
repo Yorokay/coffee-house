@@ -1,0 +1,39 @@
+@import "../../../globalSass/base/normalize";
+@import "../../../globalSass/base/fonts";
+@import "../../../globalSass/abstracts/globalvarialbes";
+@import "../../../globalSass/abstracts/mixins";
+
+/*---------------home page styles---------------------*/
+html {
+	scroll-behavior: smooth;
+	font-size: 10px;
+
+	@include tablet-big {
+		font-size: 9px;
+	}
+
+	@include table-mobile {
+		font-size: 8px;
+	}
+}
+
+body {
+	background-color: $text-light;
+	font-family: Inter;
+	font-weight: 600;
+	font-size: 16px;
+	color: $text-dark;
+	position: relative;
+
+	&:has(.burger-popup.active) {
+		overflow: hidden;
+	}
+}
+
+a:not([href]) {
+	cursor: pointer;
+}
+
+@import "main-header/main-header";
+@import "main-content/main-content";
+@import "main-footer/main-footer";

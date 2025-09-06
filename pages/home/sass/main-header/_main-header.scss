@@ -1,0 +1,161 @@
+.main-header {
+	max-width: 1440px;
+	padding: 20px 40px 0px;
+	margin: 0 auto;
+	display: flex;
+	align-items: center;
+	margin-bottom: 17px;
+
+
+	@include table-mobile {
+		padding: 20px 16px 0px;
+	}
+
+	&__nav {
+		margin-top: -6px;
+		margin-left: auto;
+		margin-right: auto;
+	}
+
+	&__list {
+		list-style: none;
+		display: flex;
+		gap: 40px;
+
+		@include tablet {
+			display: none;
+		}
+	}
+
+	&__item a {
+		color: $text-dark;
+		border-bottom: 2px solid transparent;
+		padding-bottom: 4px;
+		transition: all .4s;
+
+		&:hover {
+			border-color: $text-dark;
+
+			@media (hover: none) {
+				border-color: transparent;
+			}
+		}
+	}
+
+	&__menu-link {
+		display: block;
+		width: 72px;
+		height: 25px;
+		background: url("../../assets/img/coffee-cup.svg") no-repeat 52px -3px;
+		border-bottom: 2px solid transparent;
+		transition: all .4s;
+		color: $text-dark;
+
+		&_active {
+			border-bottom: 2px solid $text-dark;
+		}
+
+		&_active:not([href]) {
+			cursor: default;
+		}
+
+		&:hover {
+			border-color: $text-dark;
+
+			@media (hover: none) {
+				border-color: transparent;
+			}
+		}
+
+		@include tablet {
+			display: none;
+		}
+	}
+}
+
+.burger-menu {
+	margin-top: -3px;
+	// display: flex;
+	display: none;
+	width: 44px;
+	height: 44px;
+	border: 1px solid $border-dark;
+	border-radius: 50%;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+	gap: 6px;
+
+	&__stick {
+		width: 18px;
+		height: 2px;
+		background-color: $border-dark;
+		border-radius: 40px;
+		transition: all .5s;
+
+		&_1.active {
+			transform: translate(0, 5px) rotate(45deg);
+		}
+
+		&_2.active {
+			transform: translate(0, -3px) rotate(-45deg);
+		}
+	}
+
+	@include tablet {
+		display: flex;
+	}
+}
+
+.burger-popup {
+	display: none;
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	background-color: $text-light;
+	top: 0;
+	left: 0;
+	z-index: 10;
+	padding: 61px 40px 60px;
+	transform: translate(100vw);
+	transition: all .6s;
+
+	@include tablet {
+		display: block;
+	}
+
+	@include table-mobile {
+		padding: 61px 16px 60px;
+	}
+
+
+	&__nav {
+		font-size: 32px;
+		line-height: 125%;
+	}
+
+	&__list {
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 60px;
+	}
+
+	&__item:last-child {
+		margin-top: 31px;
+
+		a span {
+			display: inline-block;
+			width: 40px;
+			height: 40px;
+			margin-left: 16px;
+			transform: translateY(8px);
+			background: url('../../assets/img/burger-menu-coffee-cup.svg');
+		}
+	}
+
+	&.active {
+		transform: translate(0vw);
+	}
+}

@@ -1,0 +1,16 @@
+.main-content {
+	max-width: 1440px;
+	padding: 0 40px;
+	margin: 0 auto;
+	position: relative;
+	overflow: hidden;
+
+	@include table-mobile {
+		padding: 0 16px;
+	}
+}
+
+@import "home-hero";
+@import "choose-coffee";
+@import "about";
+@import "mobile-apps";

@@ -1,0 +1,321 @@
+.choose-coffee {
+	margin-bottom: 100px;
+
+	@include mobile {
+		margin-bottom: 101px;
+	}
+
+	&__title {
+		font-size: 60px;
+		font-weight: 600;
+		line-height: 125%;
+		color: $text-dark;
+		text-align: center;
+		margin-bottom: 40px;
+
+		@include table-mobile {
+			font-size: 6rem;
+		}
+
+		@include mobile {
+			font-size: 4rem;
+			margin-bottom: 39px;
+		}
+
+		& span {
+			font-style: italic;
+			color: $text-accent;
+		}
+	}
+}
+
+.slider {
+	position: relative;
+
+	&__all-cards-wrapper {
+		overflow: hidden;
+		max-width: 480px;
+		margin: 0 auto;
+
+		@include table-mobile {
+			width: 348px;
+		}
+	}
+
+	&__content-container {
+		display: flex;
+		gap: 60px;
+
+		@include table-mobile {
+			gap: 192px;
+		}
+
+		&.toFirstCoffee {
+			animation: toFirstCoffee 2s forwards;
+
+			@keyframes toFirstCoffee {
+				0% {
+					transform: translateX(-1080px);
+				}
+
+				100% {
+					transform: translateX(0px);
+				}
+			}
+		}
+
+		&.toFirstCoffeeReverse {
+			animation: toFirstCoffeeReverse 2s forwards;
+
+			@keyframes toFirstCoffeeReverse {
+				0% {
+					transform: translateX(0px);
+				}
+
+				100% {
+					transform: translateX(-1080px);
+				}
+			}
+		}
+
+		&.toSecondCoffee {
+			animation: toSecondCoffee 2s forwards;
+
+			@keyframes toSecondCoffee {
+				0% {
+					transform: translateX(0px);
+				}
+
+				100% {
+					transform: translateX(-540px);
+				}
+			}
+		}
+
+		&.toSecondCoffeeReverse {
+			animation: toSecondCoffeeReverse 2s forwards;
+
+			@keyframes toSecondCoffeeReverse {
+				0% {
+					transform: translateX(-540px);
+				}
+
+				100% {
+					transform: translateX(0px);
+				}
+			}
+		}
+
+		&.toThirdCoffee {
+			animation: toThirdCoffee 2s forwards;
+
+			@keyframes toThirdCoffee {
+				0% {
+					transform: translateX(-540px);
+				}
+
+				100% {
+					transform: translateX(-1080px);
+				}
+			}
+		}
+
+		&.toThirdCoffeeReverse {
+			animation: toThirdCoffeeReverse 2s forwards;
+
+			@keyframes toThirdCoffeeReverse {
+				0% {
+					transform: translateX(-1080px);
+				}
+
+				100% {
+					transform: translateX(-540px);
+				}
+			}
+		}
+	}
+
+	&__card-container {
+		max-width: 480px;
+		margin: 0 auto;
+
+		@include table-mobile {
+			width: 348px;
+			// margin-left: 66px;
+		}
+	}
+
+	&__arrow {
+		height: 60px;
+		width: 60px;
+		border: 1px solid $border-dark;
+		border-radius: 50%;
+		position: absolute;
+		top: 290px;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		transition: all .4s;
+		cursor: pointer;
+		z-index: 1;
+
+		@include mobile {
+			display: none;
+		}
+
+		&_right {
+			right: 4px;
+
+			@include tablet {
+				right: 0;
+			}
+		}
+
+		&_left {
+			left: 4px;
+
+			@include tablet {
+				left: 0;
+			}
+		}
+
+		&:hover {
+			background-color: $border-dark;
+
+			@media (hover: none) {
+				background-color: transparent;
+			}
+		}
+
+		& svg path {
+			transition: all .3s;
+		}
+
+		&:hover svg path {
+			stroke: $text-light;
+
+			@media (hover: none) {
+				stroke: #403F3D;
+			}
+		}
+	}
+
+	&__picture-wrapper {
+		width: 480px;
+		max-width: 100%;
+		margin: 0 auto;
+		margin-bottom: 20px;
+	}
+
+	&__picture-wrapper-inner {
+		position: relative;
+		padding: 50%;
+	}
+
+	&__picture {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		position: absolute;
+		top: 0;
+		left: 0;
+	}
+
+	&__text {
+		max-width: 480px;
+		margin: 0 auto;
+		text-align: center;
+	}
+
+	&__coffee-name {
+		font-size: 24px;
+		line-height: 125%;
+		margin-bottom: 16px;
+	}
+
+	&__coffee-description {
+		font-weight: 400;
+		line-height: 150%;
+	}
+
+	&__coffee-price {
+		font-size: 24px;
+		line-height: 125%;
+		margin-top: 16px;
+	}
+
+	&__controls {
+		width: 144px;
+		margin: 0 auto;
+		list-style: none;
+		display: flex;
+		gap: 12px;
+		margin-top: 40px;
+	}
+
+	&__control {
+		width: 40px;
+		height: 4px;
+		background-color: $border-light;
+		border-radius: 100px;
+
+		div {
+			width: 0px;
+			height: 4px;
+			background-color: $border-dark;
+			border-radius: 100px;
+
+			&.active {
+				// width: 40px;
+				// transition: all 6s;
+				animation: progressBar 6s linear;
+
+				@keyframes progressBar {
+					0% {
+						width: 0;
+					}
+
+					100% {
+						width: 40px;
+					}
+				}
+			}
+
+			&.active-reverse {
+				animation: progressBarReverse 2s;
+
+				@keyframes progressBarReverse {
+					0% {
+						width: 40px;
+					}
+
+					100% {
+						width: 0;
+					}
+				}
+			}
+
+			&.active-reverse-half {
+				animation: progressBarReverseHalf 2s;
+
+				@keyframes progressBarReverseHalf {
+					0% {
+						width: 15px;
+					}
+
+					100% {
+						width: 0;
+					}
+				}
+			}
+		}
+	}
+
+	&:has(.slider__all-cards-wrapper:hover) .slider__control .active {
+		animation-play-state: paused;
+
+		@media (hover: none) {
+			animation-play-state: running;
+		}
+	}
+}

@@ -1,0 +1,47 @@
+@mixin tablet {
+	@media (max-width: 768px) {
+		@content;
+	}
+}
+
+@mixin mobile {
+	@media (max-width: 414px) {
+		@content;
+	}
+}
+
+@mixin tablet-big {
+	@media (max-width: 923px) {
+		@content;
+	}
+}
+
+@mixin table-mobile {
+	@media (max-width: 684px) {
+		@content;
+	}
+}
+
+@mixin tablet-less {
+	@media (max-width: 754px) {
+		@content;
+	}
+}
+
+@mixin laptop {
+	@media (max-width: 1200px) {
+		@content;
+	}
+}
+
+@mixin small-laptop {
+	@media (max-width: 1000px) {
+		@content;
+	}
+}
+
+@mixin slider-fix {
+	@media (max-width: 516px) {
+		@content;
+	}
+}
